@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 트리 유형 - 크리스마스 심리테스트</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'DungGeunMo';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    :root {
+      --pixel-red: #D92B2B;
+      --pixel-red-dark: #9B1B1B;
+      --pixel-blue: #1D4ED8;
+      --pixel-blue-dark: #1E3A8A;
+      --pixel-cream: #FFFDF7;
+      --pixel-gold: #F59E0B;
+      --pixel-border: #1A1A2E;
+    }
+
+    body {
+      font-family: 'DungGeunMo', monospace;
+      background-color: #101935;
+      background-image: 
+        radial-gradient(#243B7A 2px, transparent 2px),
+        radial-gradient(#D92B2B 1.5px, #101935 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--pixel-border);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .pixel-font-en {
+      font-family: 'Press Start 2P', 'DungGeunMo', monospace;
+    }
+
+    .pixel-box {
+      background-color: var(--pixel-cream);
+      border: 4px solid var(--pixel-border);
+      box-shadow: 6px 6px 0px var(--pixel-border);
+      position: relative;
+    }
+
+    .pixel-box-sm {
+      border: 3px solid var(--pixel-border);
+      box-shadow: 4px 4px 0px var(--pixel-border);
+    }
+
+    .pixel-btn {
+      border: 3px solid var(--pixel-border);
+      box-shadow: 4px 4px 0px var(--pixel-border);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .pixel-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--pixel-border);
+    }
+
+    .pixel-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--pixel-border);
+    }
+
+    .btn-red {
+      background-color: var(--pixel-red);
+      color: #FFFFFF;
+    }
+    .btn-red:hover {
+      background-color: #E63939;
+    }
+
+    .btn-blue {
+      background-color: var(--pixel-blue);
+      color: #FFFFFF;
+    }
+    .btn-blue:hover {
+      background-color: #2563EB;
+    }
+
+    .btn-white {
+      background-color: #FFFFFF;
+      color: var(--pixel-border);
+    }
+    .btn-white:hover {
+      background-color: #EFF6FF;
+      border-color: var(--pixel-blue);
+    }
+
+    .candy-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #D92B2B,
+        #D92B2B 12px,
+        #FFFFFF 12px,
+        #FFFFFF 24px,
+        #1D4ED8 24px,
+        #1D4ED8 36px,
+        #FFFFFF 36px,
+        #FFFFFF 48px
+      );
+    }
+
+    .postcard-border {
+      background: repeating-linear-gradient(
+        -45deg,
+        #D92B2B 0px,
+        #D92B2B 10px,
+        transparent 10px,
+        transparent 18px,
+        #1D4ED8 18px,
+        #1D4ED8 28px,
+        transparent 28px,
+        transparent 36px
+      );
+      padding: 6px;
+    }
+
+    @keyframes floatPixel {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float {
+      animation: floatPixel 2.2s steps(2, end) infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-20px); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(105vh); opacity: 0; }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #FFFFFF;
+      pointer-events: none;
+      z-index: 1;
+      text-shadow: 2px 2px 0px #1E3A8A;
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    .pixel-twinkle {
+      animation: twinkle 1.4s steps(2, end) infinite;
+    }
+
+    .pixel-input {
+      border: 3px solid var(--pixel-border);
+      background: #FFFFFF;
+      outline: none;
+      box-shadow: inset 3px 3px 0px #E2E8F0;
+    }
+    .pixel-input:focus {
+      border-color: var(--pixel-blue);
+      box-shadow: inset 3px 3px 0px #DBEAFE;
+    }
+
+    .pixel-art-svg {
+      shape-rendering: crispEdges;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 relative">
+  <!-- 눈 내리는 배경 컨테이너 -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- 상단 미니 헤더 / 사운드 토글 -->
+  <header class="w-full max-w-lg flex items-center justify-between mb-3 z-10">
+    <div class="flex items-center gap-2 bg-[#1A1A2E] text-white px-3 py-1.5 border-2 border-white text-xs sm:text-sm">
+      <span class="inline-block w-2.5 h-2.5 bg-[#D92B2B]"></span>
+      <span class="inline-block w-2.5 h-2.5 bg-[#3B82F6]"></span>
+      <span>X-MAS TREE LAB v1.25</span>
+    </div>
+    <button id="sound-toggle" onclick="toggleSound()" class="pixel-btn btn-white px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1.5" title="8비트 효과음 켜기/끄기">
+      <span id="sound-icon">🔊</span>
+      <span id="sound-label">효과음 ON</span>
+    </button>
+  </header>
+
+  <!-- 메인 게임기 프레임 -->
+  <main class="w-full max-w-lg pixel-box z-10 overflow-hidden">
+    <!-- 상단 캔디 케인 띠 -->
+    <div class="h-3.5 w-full candy-stripe border-b-4 border-[#1A1A2E]"></div>
+
+    <!-- 화면 1: 인트로 (시작 화면) -->
+    <section id="screen-intro" class="p-6 sm:p-8 text-center animate-pop">
+      <div class="inline-block bg-[#1D4ED8] text-white text-xs sm:text-sm px-3 py-1 border-2 border-[#1A1A2E] mb-4">
+        ★ 2026 WINTER SPECIAL TEST ★
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-2 text-[#D92B2B]" style="text-shadow: 2px 2px 0px #1A1A2E;">
+        나만의 트리 유형
+      </h1>
+      <p class="text-sm sm:text-base text-[#1E3A8A] mb-6">
+        나의 겨울 취향과 성격으로 알아보는 크리스마스 트리 &amp; 메시지 카드
+      </p>
+
+      <!-- 메인 픽셀 트리 일러스트 -->
+      <div class="w-44 h-44 mx-auto mb-6 bg-[#EFF6FF] border-4 border-[#1A1A2E] flex items-center justify-center relative shadow-[4px_4px_0px_#1D4ED8]">
+        <div class="animate-float" id="intro-tree-preview"></div>
+        <span class="absolute top-2 left-2 text-[#D92B2B] text-sm pixel-twinkle">✦</span>
+        <span class="absolute bottom-2 right-2 text-[#1D4ED8] text-sm pixel-twinkle">✦</span>
+      </div>
+
+      <!-- 닉네임 입력 -->
+      <div class="mb-6 text-left max-w-xs mx-auto">
+        <label for="user-name" class="block text-sm mb-1.5 text-[#1A1A2E]">
+          ▶ 카드에 적힐 이름 (선택)
+        </label>
+        <input 
+          type="text" 
+          id="user-name" 
+          maxlength="10" 
+          placeholder="예: 루돌프, 산타 (미입력 시 '너')" 
+          class="w-full px-3 py-2.5 text-base pixel-input"
+        />
+      </div>
+
+      <button onclick="startQuiz()" class="pixel-btn btn-red w-full max-w-xs py-3.5 text-lg sm:text-xl font-bold tracking-wider">
+        ▶ 트리 찾으러 가기
+      </button>
+
+      <p class="text-xs text-gray-500 mt-4">
+        총 6개의 질문 · 소요 시간 약 1분
+      </p>
+    </section>
+
+    <!-- 화면 2: 설문 진행 화면 -->
+    <section id="screen-quiz" class="p-6 sm:p-8 hidden">
+      <!-- 진행도 바 -->
+      <div class="mb-6">
+        <div class="flex justify-between items-center text-sm mb-2">
+          <span class="bg-[#D92B2B] text-white px-2.5 py-0.5 border-2 border-[#1A1A2E]" id="question-badge">Q1 / 6</span>
+          <span class="text-[#1D4ED8] font-bold" id="progress-percent">16%</span>
+        </div>
+        <div class="w-full h-5 bg-white border-3 border-[#1A1A2E] p-0.5" style="border-width: 3px;">
+          <div id="progress-bar" class="h-full bg-[#1D4ED8] transition-all duration-300" style="width: 16.6%;"></div>
+        </div>
+      </div>
+
+      <!-- 질문 영역 -->
+      <div id="question-container" class="animate-pop">
+        <div class="bg-[#EFF6FF] border-3 border-[#1A1A2E] p-4 sm:p-5 mb-5" style="border-width: 3px;">
+          <div class="text-2xl mb-2" id="question-emoji">❄️</div>
+          <h2 id="question-text" class="text-lg sm:text-xl leading-snug text-[#1A1A2E]">
+            질문 내용이 여기에 표시됩니다.
+          </h2>
+        </div>
+
+        <!-- 선택지 버튼 리스트 -->
+        <div id="options-list" class="space-y-3"></div>
+      </div>
+
+      <!-- 하단 이전 버튼 -->
+      <div class="mt-6 flex justify-between items-center pt-4 border-t-2 border-dashed border-gray-300">
+        <button id="prev-btn" onclick="prevQuestion()" class="pixel-btn btn-white px-3 py-1.5 text-xs sm:text-sm">
+          ◀ 이전 질문으로
+        </button>
+        <span class="text-xs text-gray-500">마음에 드는 보기를 눌러주세요</span>
+      </div>
+    </section>
+
+    <!-- 화면 3: 로딩 / 트리 꾸미기 연출 화면 -->
+    <section id="screen-loading" class="p-8 sm:p-10 text-center hidden">
+      <div class="w-36 h-36 mx-auto mb-5 bg-[#FFF1F2] border-4 border-[#1A1A2E] flex items-center justify-center">
+        <div class="animate-bounce text-5xl">🎁</div>
+      </div>
+      <h2 class="text-xl sm:text-2xl text-[#D92B2B] mb-2">
+        나만의 트리를 꾸미는 중...
+      </h2>
+      <p id="loading-subtext" class="text-sm text-[#1D4ED8] mb-5">
+        반짝이는 오너먼트를 고르고 있어요!
+      </p>
+      <div class="w-64 mx-auto h-4 bg-white border-2 border-[#1A1A2E] overflow-hidden">
+        <div id="loading-bar" class="h-full bg-[#D92B2B] transition-all duration-1000" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- 화면 4: 결과 및 크리스마스 메시지 카드 -->
+    <section id="screen-result" class="p-5 sm:p-7 hidden animate-pop">
+      <div class="text-center mb-4">
+        <span class="inline-block bg-[#D92B2B] text-white text-xs px-3 py-1 border-2 border-[#1A1A2E] mb-2">
+          ★ MY DESTINY TREE ★
+        </span>
+        <h2 id="result-title" class="text-2xl sm:text-3xl text-[#1A1A2E] font-bold">
+          화이트 트리
+        </h2>
+        <p id="result-subtitle" class="text-sm sm:text-base text-[#1D4ED8] mt-1">
+          "눈을 기다리는 순수한 사람"
+        </p>
+      </div>
+
+      <!-- 추천받은 트리 이미지 쇼케이스 -->
+      <div class="bg-[#0F172A] border-4 border-[#1A1A2E] p-4 mb-5 relative overflow-hidden shadow-[4px_4px_0px_#1D4ED8]">
+        <!-- 픽셀 밤하늘 장식 -->
+        <div class="flex justify-between text-xs text-yellow-300 mb-1 px-1">
+          <span class="pixel-twinkle">★</span>
+          <span class="text-blue-300">DEC 25</span>
+          <span class="pixel-twinkle">✦</span>
+        </div>
+        
+        <div id="result-tree-art" class="w-48 h-48 mx-auto flex items-center justify-center animate-float">
+          <!-- 픽셀 트리 SVG 동적 삽입 -->
+        </div>
+
+        <!-- 키워드 뱃지 -->
+        <div id="result-tags" class="flex flex-wrap justify-center gap-2 mt-3">
+          <!-- 태그 동적 삽입 -->
+        </div>
+      </div>
+
+      <!-- 크리스마스 메시지 카드 형태 (추천 이유를 따뜻한 엽서 글귀로 표현) -->
+      <div class="postcard-border mb-6 shadow-[4px_4px_0px_#1A1A2E]">
+        <div class="bg-[#FFFDF7] border-2 border-[#1A1A2E] p-4 sm:p-5 relative">
+          <!-- 카드 상단 우표 & 소인 장식 -->
+          <div class="flex justify-between items-start border-b-2 border-dashed border-[#1D4ED8] pb-3 mb-3">
+            <div>
+              <div class="text-xs text-[#D92B2B] font-bold tracking-wider">MERRY CHRISTMAS CARD</div>
+              <div id="card-to" class="text-base sm:text-lg font-bold text-[#1A1A2E] mt-0.5">
+                To. 소중한 너에게
+              </div>
+            </div>
+            <!-- 픽셀 우표 -->
+            <div class="w-12 h-14 bg-[#EFF6FF] border-2 border-[#1A1A2E] flex flex-col items-center justify-center p-1 shrink-0 rotate-3">
+              <span class="text-lg leading-none" id="card-stamp-emoji">🎄</span>
+              <span class="text-[9px] text-[#D92B2B] mt-1 font-bold">25.12</span>
+            </div>
+          </div>
+
+          <!-- 메시지 카드 본문 (선택 조건 기반 맞춤형 크리스마스 편지글) -->
+          <p id="card-message" class="text-sm sm:text-base leading-relaxed text-[#1A1A2E] whitespace-pre-line mb-4">
+            메시지 내용이 들어갑니다.
+          </p>
+
+          <!-- 카드 하단 서명 -->
+          <div class="flex justify-between items-end pt-2 border-t border-gray-200 text-xs sm:text-sm">
+            <span class="text-[#1D4ED8]" id="card-lucky-item">행운의 오너먼트: 유리 눈송이</span>
+            <span class="font-bold text-[#D92B2B]" id="card-from">From. 너만의 트리</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 액션 버튼 영역 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="copyCardMessage()" class="pixel-btn btn-blue py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
+          <span>💌</span>
+          <span id="copy-btn-text">카드 문구 복사하기</span>
+        </button>
+        <button onclick="resetQuiz()" class="pixel-btn btn-red py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
+          <span>🔄</span>
+          <span>다시 설문받기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 하단 캔디 케인 띠 -->
+    <div class="h-3.5 w-full candy-stripe border-t-4 border-[#1A1A2E]"></div>
+  </main>
+
+  <footer class="mt-4 text-center text-xs text-blue-200 z-10">
+    Pixel Christmas Tree Finder · 따뜻한 연말 보내세요 🎄
+  </footer>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1A1A2E] text-white border-2 border-white px-4 py-2.5 text-sm shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    메시지 카드가 클립보드에 복사되었어요!
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 8비트 레트로 사운드 엔진 (Web Audio API)
+    // ==========================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.08, type = 'square', delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {
+        // 오디오 차단 환경 무시
+      }
+    }
+
+    function playClickSound() {
+      playTone(523.25, 0.06, 'square', 0);
+      playTone(659.25, 0.08, 'square', 0.05);
+    }
+
+    function playJingleSound() {
+      // 징글벨 멜로디 앞부분 8비트 연주
+      const notes = [
+        { f: 659.25, d: 0.12, t: 0.00 }, // E5
+        { f: 659.25, d: 0.12, t: 0.14 }, // E5
+        { f: 659.25, d: 0.24, t: 0.28 }, // E5
+        { f: 659.25, d: 0.12, t: 0.56 }, // E5
+        { f: 659.25, d: 0.12, t: 0.70 }, // E5
+        { f: 659.25, d: 0.24, t: 0.84 }, // E5
+        { f: 659.25, d: 0.12, t: 1.12 }, // E5
+        { f: 783.99, d: 0.12, t: 1.26 }, // G5
+        { f: 523.25, d: 0.16, t: 1.40 }, // C5
+        { f: 587.33, d: 0.10, t: 1.58 }, // D5
+        { f: 659.25, d: 0.35, t: 1.70 }  // E5
+      ];
+      notes.forEach(n => playTone(n.f, n.d, 'square', n.t));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = '효과음 ON';
+        playClickSound();
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = '효과음 OFF';
+      }
+    }
+
+    // ==========================================
+    // 2. 픽셀 아트 트리 SVG 생성기 (16x16 도트 그리드)
+    // ==========================================
+    const TREE_PALETTES = {
+      white: {
+        star: '#60A5FA',
+        starInner: '#DBEAFE',
+        leafMain: '#F8FAFC',
+        leafShadow: '#CBD5E1',
+        leafHighlight: '#FFFFFF',
+        orn1: '#3B82F6', // 블루 오너먼트
+        orn2: '#EF4444', // 레드 포인트
+        trunk: '#94A3B8',
+        pot: '#1D4ED8'
+      },
+      classic: {
+        star: '#FBBF24',
+        starInner: '#FEF08A',
+        leafMain: '#16A34A',
+        leafShadow: '#15803D',
+        leafHighlight: '#22C55E',
+        orn1: '#EF4444', // 레드 볼
+        orn2: '#FACC15', // 골드 벨
+        trunk: '#78350F',
+        pot: '#D92B2B'
+      },
+      blue: {
+        star: '#93C5FD',
+        starInner: '#FFFFFF',
+        leafMain: '#1E40AF',
+        leafShadow: '#1E3A8A',
+        leafHighlight: '#3B82F6',
+        orn1: '#E0F2FE', // 아이스 실버
+        orn2: '#F43F5E', // 루비 포인트
+        trunk: '#334155',
+        pot: '#0F172A'
+      },
+      candy: {
+        star: '#F43F5E',
+        starInner: '#FFE4E6',
+        leafMain: '#DC2626',
+        leafShadow: '#991B1B',
+        leafHighlight: '#F87171',
+        orn1: '#FFFFFF', // 화이트 슈가
+        orn2: '#38BDF8', // 스카이 캔디
+        trunk: '#92400E',
+        pot: '#2563EB'
+      },
+      cozy: {
+        star: '#F59E0B',
+        starInner: '#FEF3C7',
+        leafMain: '#065F46',
+        leafShadow: '#064E3B',
+        leafHighlight: '#059669',
+        orn1: '#FDBA74', // 웜 캔들
+        orn2: '#DC2626', // 베리 레드
+        trunk: '#713F12',
+        pot: '#B91C1C'
+      }
+    };
+
+    // 16x16 도트 맵
+    // . : 투명, S : 별, s : 별빛, L : 잎메인, D : 잎그림자, H : 잎하이라이트, 1 : 오너먼트1, 2 : 오너먼트2, T : 기둥, P : 화분
+    const PIXEL_TREE_MAP = [
+      '.......SS.......',
+      '......SssS......',
+      '.......SS.......',
+      '.......HL.......',
+      '......HLLD......',
+      '.....HL1LLD.....',
+      '....HLLLL2LD....',
+      '.....HLLLLD.....',
+      '....HL2LLLLD....',
+      '...HLLLL1LLLD...',
+      '..HLL1LLLL2LLD..',
+      '...HLLLLLLLLD...',
+      '..HL2LLLL1LLLD..',
+      '.HLLLL1LLLL2LLD.',
+      '.......TT.......',
+      '......PPPP......'
+    ];
+
+    function renderPixelTreeSVG(typeKey, size = 176) {
+      const p = TREE_PALETTES[typeKey] || TREE_PALETTES.white;
+      const colorMap = {
+        'S': p.star,
+        's': p.starInner,
+        'L': p.leafMain,
+        'D': p.leafShadow,
+        'H': p.leafHighlight,
+        '1': p.orn1,
+        '2': p.orn2,
+        'T': p.trunk,
+        'P': p.pot
+      };
+
+      let rects = '';
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          const ch = PIXEL_TREE_MAP[y][x];
+          if (ch !== '.' && colorMap[ch]) {
+            rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${colorMap[ch]}" />`;
+          }
+        }
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 16 16" class="pixel-art-svg" xmlns="http://www.w3.org/2000/svg">
+          ${rects}
+        </svg>
+      `;
+    }
+
+    // ==========================================
+    // 3. 설문 문항 데이터 (성격, 관심사, 크리스마스 분위기)
+    // ==========================================
+    const QUESTIONS = [
+      {
+        emoji: '🌨️',
+        text: '12월 24일 저녁, 창밖을 바라볼 때 가장 설레는 풍경은?',
+        options: [
+          {
+            label: '온 세상이 하얗게 덮이도록 펑펑 내리는 첫눈',
+            scores: { white: 3, blue: 1 },
+            trait: '첫눈처럼 맑고 순수한 설렘을 간직한'
+          },
+          {
+            label: '거리마다 반짝이는 빨간 리본과 화려한 네온 트리',
+            scores: { classic: 2, candy: 2 },
+            trait: '연말의 들뜬 축제 분위기를 온몸으로 즐기는'
+          },
+          {
+            label: '고요한 밤하늘 아래 푸른 달빛과 잔잔한 별빛',
+            scores: { blue: 3, cozy: 1 },
+            trait: '차분한 밤의 낭만과 깊은 감성을 사랑하는'
+          },
+          {
+            label: '벽난로 불빛이 새어 나오는 아늑한 오두막 창가',
+            scores: { cozy: 3, classic: 1 },
+            trait: '작고 따뜻한 온기 속에서 행복을 찾는'
+          }
+        ]
+      },
+      {
+        emoji: '☕',
+        text: '추운 겨울밤, 내 손을 녹여줄 최애 크리스마스 음료는?',
+        options: [
+          {
+            label: '폭신한 마시멜로가 동동 뜬 달콤한 핫초코',
+            scores: { candy: 2, cozy: 2 },
+            trait: '달콤한 다정함으로 주변을 녹여주는'
+          },
+          {
+            label: '하얀 우유 거품이 소복이 올라간 바닐라 라떼',
+            scores: { white: 3, cozy: 1 },
+            trait: '부드럽고 깨끗한 진심을 건넬 줄 아는'
+          },
+          {
+            label: '시나몬 스틱과 오렌지가 들어간 진한 뱅쇼',
+            scores: { classic: 3, blue: 1 },
+            trait: '깊이 있는 취향과 클래식한 매력을 지닌'
+          },
+          {
+            label: '톡 쏘는 탄산과 민트 잎이 상쾌한 윈터 에이드',
+            scores: { blue: 2, candy: 2 },
+            trait: '어디서나 통통 튀는 반짝임을 보여주는'
+          }
+        ]
+      },
+      {
+        emoji: '🎁',
+        text: '소중한 사람에게 줄 선물을 고를 때 나의 스타일은?',
+        options: [
+          {
+            label: '상대방이 지나가듯 말한 위시리스트를 기억해 준비한다',
+            scores: { cozy: 3, white: 1 },
+            trait: '세심한 배려로 마음을 감동시키는'
+          },
+          {
+            label: '보는 순간 "우와!" 소리가 나오는 예쁘고 특별한 아이템',
+            scores: { candy: 3, classic: 1 },
+            trait: '기분 좋은 서프라이즈로 웃음을 선물하는'
+          },
+          {
+            label: '정성껏 꾹꾹 눌러쓴 손편지와 클래식한 겨울 소품',
+            scores: { classic: 3, white: 1 },
+            trait: '변치 않는 진심을 가장 소중히 여기는'
+          },
+          {
+            label: '실용적이면서도 센스 있는 감각적인 디자인 선물',
+            scores: { blue: 3, classic: 1 },
+            trait: '사려 깊고 세련된 안목을 가진'
+          }
+        ]
+      },
+      {
+        emoji: '🎵',
+        text: '지금 플레이리스트에 바로 담고 싶은 캐롤 분위기는?',
+        options: [
+          {
+            label: '오르골 소리처럼 맑고 잔잔한 피아노 연주곡',
+            scores: { white: 3, blue: 1 },
+            trait: '고요한 순간마저 아름답게 채우는'
+          },
+          {
+            label: '다 같이 따라 부르며 춤추고 싶은 신나는 팝 캐롤',
+            scores: { candy: 3, classic: 1 },
+            trait: '함께 있는 자리를 밝은 에너지로 물들이는'
+          },
+          {
+            label: 'LP판에서 흘러나오는 듯한 포근한 재즈 캐롤',
+            scores: { cozy: 2, blue: 2 },
+            trait: '여유롭고 감성적인 무드를 즐길 줄 아는'
+          },
+          {
+            label: '종소리가 울려 퍼지는 웅장하고 정통적인 크리스마스 송',
+            scores: { classic: 3, white: 1 },
+            trait: '설레는 전통과 약속을 소중히 간직하는'
+          }
+        ]
+      },
+      {
+        emoji: '✨',
+        text: '트리 꼭대기나 가지에 딱 하나의 장식만 달 수 있다면?',
+        options: [
+          {
+            label: '빛을 받으면 무지갯빛으로 반짝이는 투명 유리 눈송이',
+            scores: { white: 3, blue: 1 },
+            trait: '투명하고 맑은 시선으로 세상을 바라보는'
+          },
+          {
+            label: '빨간 리본이 묶인 황금빛 빈티지 종 오너먼트',
+            scores: { classic: 3, cozy: 1 },
+            trait: '따뜻한 추억을 오래오래 간직하는'
+          },
+          {
+            label: '달콤한 줄무늬 지팡이 사탕과 진저브레드 쿠키',
+            scores: { candy: 3, cozy: 1 },
+            trait: '일상에 귀여운 상상력을 더하는'
+          },
+          {
+            label: '깊은 밤하늘을 닮은 사파이어 블루 초승달 장식',
+            scores: { blue: 3, white: 1 },
+            trait: '나만의 단단하고 고요한 우주를 품은'
+          }
+        ]
+      },
+      {
+        emoji: '🕯️',
+        text: '올해 크리스마스, 내가 가장 바라는 작은 소원은?',
+        options: [
+          {
+            label: '아무 걱정 없이 마음 편히 웃을 수 있는 평온한 하루',
+            scores: { white: 2, cozy: 2 },
+            trait: '소박하지만 가장 빛나는 행복을 아는'
+          },
+          {
+            label: '사랑하는 사람들과 밤새 이야기 나누는 따뜻한 파티',
+            scores: { classic: 2, candy: 2 },
+            trait: '사람들과 나누는 온기를 사랑하는'
+          },
+          {
+            label: '새해에 시작할 새로운 꿈을 차분히 그려보는 시간',
+            scores: { blue: 3, white: 1 },
+            trait: '내일을 향한 맑은 기대를 품고 나아가는'
+          },
+          {
+            label: '올 한 해 수고한 나 자신에게 건네는 포근한 휴식',
+            scores: { cozy: 3, blue: 1 },
+            trait: '스스로를 다독일 줄 아는 따뜻한 마음을 가진'
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 4. 트리 결과 데이터 & 크리스마스 메시지 카드 템플릿
+    // ==========================================
+    const TREE_RESULTS = {
+      white: {
+        name: '화이트 트리',
+        subtitle: '눈을 기다리는 순수한 사람',
+        stamp: '❄️',
+        tags: ['#첫눈의설렘', '#맑은진심', '#순수한낭만'],
+        luckyItem: '투명 유리 눈송이 오너먼트',
+        buildMessage: (userName, traits) => 
+          `하얀 눈이 소복이 쌓이길 기다리는 ${userName}에게,
+
+` +
+          `${traits[0]}, 그리고 ${traits[1]} 너의 모습은 마치 어두운 겨울밤을 환하게 밝혀주는 순백의 화이트 트리를 닮았어. ` +
+          `작은 눈송이 하나에도 진심으로 기뻐할 줄 아는 너의 맑은 마음 덕분에, 올겨울 주변 사람들의 마음에도 포근한 첫눈이 내릴 거야.
+
+` +
+          `올 크리스마스에는 네가 기다려온 가장 깨끗하고 반짝이는 기적이 선물처럼 찾아오길 바랄게!`
+      },
+      classic: {
+        name: '클래식 레드 트리',
+        subtitle: '설렘과 온기를 나누는 축제의 주인공',
+        stamp: '🔔',
+        tags: ['#정통크리스마스', '#따뜻한진심', '#설렘메이커'],
+        luckyItem: '빨간 벨벳 리본과 황금 종',
+        buildMessage: (userName, traits) => 
+          `언제나 반짝이는 설렘을 품은 ${userName}에게,
+
+` +
+          `${traits[0]} 너는 바라만 봐도 마음이 두근거리는 클래식 레드 트리 같은 사람이야. ` +
+          `${traits[1]} 너의 다정함은 추운 계절 속에서도 사람들을 한자리에 모이게 만드는 가장 따뜻한 불빛이 되어주지.
+
+` +
+          `네가 건넨 진심들이 올 연말엔 더 큰 행복과 웃음이 되어 너에게 꼭 되돌아오기를 진심으로 응원해!`
+      },
+      blue: {
+        name: '미드나잇 블루 트리',
+        subtitle: '고요한 밤하늘의 별빛을 품은 낭만가',
+        stamp: '🌙',
+        tags: ['#겨울밤감성', '#깊은사려', '#별빛낭만'],
+        luckyItem: '사파이어 블루 초승달 장식',
+        buildMessage: (userName, traits) => 
+          `깊고 푸른 겨울밤의 별빛을 닮은 ${userName}에게,
+
+` +
+          `${traits[0]}, 또 ${traits[1]} 너는 차분한 새벽녘 은은하게 빛나는 미드나잇 블루 트리와 꼭 어울려. ` +
+          `요란하지 않아도 묵묵히 곁을 지켜주는 너의 깊은 배려가 누군가에게는 가장 든든한 위로가 되고 있어.
+
+` +
+          `이번 크리스마스 밤에는 네 마음속 소원들도 밤하늘의 별처럼 찬란하게 이루어지길 기도할게!`
+      },
+      candy: {
+        name: '캔디 케인 파티 트리',
+        subtitle: '일상에 달콤한 마법을 뿌리는 해피 바이러스',
+        stamp: '🍭',
+        tags: ['#달콤한상상력', '#해피바이러스', '#통통튀는매력'],
+        luckyItem: '빨강 파랑 줄무늬 캔디 케인',
+        buildMessage: (userName, traits) => 
+          `어디서나 기분 좋은 에너지를 전하는 ${userName}에게,
+
+` +
+          `${traits[0]} 너는 보기만 해도 미소가 지어지는 캔디 케인 트리 그 자체야! ` +
+          `${traits[1]} 너의 유쾌하고 사랑스러운 매력 덕분에 평범한 겨울날도 특별한 크리스마스 파티처럼 반짝이게 돼.
+
+` +
+          `올겨울 네가 걷는 모든 길마다 달콤한 행운과 신나는 웃음소리가 가득 피어나길 바랄게!`
+      },
+      cozy: {
+        name: '포레스트 코지 트리',
+        subtitle: '지친 마음을 안아주는 벽난로 같은 안식처',
+        stamp: '🕯️',
+        tags: ['#포근한온기', '#다정한위로', '#소중한일상'],
+        luckyItem: '따뜻한 시나몬 캔들 장식',
+        buildMessage: (userName, traits) => 
+          `포근한 담요처럼 다정한 온기를 지닌 ${userName}에게,
+
+` +
+          `${traits[0]}, 그리고 ${traits[1]} 너는 깊은 숲속 따뜻한 오두막을 지키는 포레스트 코지 트리를 닮았어. ` +
+          `빠르게 흘러가는 연말 속에서도 소중한 사람들의 마음을 가장 먼저 챙기는 너는 참 따뜻하고 멋진 사람이야.
+
+` +
+          `올 크리스마스만큼은 네가 베푼 온기만큼 너 자신도 가장 포근하고 평온한 쉼을 선물받길 바랄게!`
+      }
+    };
+
+    // ==========================================
+    // 5. 앱 상태 및 화면 전환 로직
+    // ==========================================
+    let currentStep = 0;
+    let userAnswers = []; // 각 질문에서 선택한 option index 저장
+    let userName = '너';
+    let currentCardPlainText = '';
+
+    function showScreen(screenId) {
+      const screens = ['screen-intro', 'screen-quiz', 'screen-loading', 'screen-result'];
+      screens.forEach(id => {
+        const el = document.getElementById(id);
+        if (id === screenId) {
+          el.classList.remove('hidden');
+          el.classList.remove('animate-pop');
+          void el.offsetWidth; // 리플로우 트리거
+          el.classList.add('animate-pop');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function startQuiz() {
+      playClickSound();
+      const inputName = document.getElementById('user-name').value.trim();
+      userName = inputName || '너';
+      currentStep = 0;
+      userAnswers = [];
+      renderQuestion();
+      showScreen('screen-quiz');
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentStep];
+      const total = QUESTIONS.length;
+      const percent = Math.round(((currentStep + 1) / total) * 100);
+
+      document.getElementById('question-badge').textContent = `Q${currentStep + 1} / ${total}`;
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${((currentStep + 1) / total) * 100}%`;
+
+      document.getElementById('question-emoji').textContent = q.emoji;
+      document.getElementById('question-text').textContent = q.text;
+
+      const optionsList = document.getElementById('options-list');
+      optionsList.innerHTML = '';
+
+      const badges = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        const isSelected = userAnswers[currentStep] === idx;
+        btn.className = `pixel-btn w-full text-left p-3.5 sm:p-4 text-sm sm:text-base flex items-start gap-3 ${
+          isSelected ? 'bg-[#DBEAFE] border-[#1D4ED8]' : 'btn-white'
+        }`;
+        btn.onclick = () => selectOption(idx);
+
+        btn.innerHTML = `
+          <span class="inline-flex items-center justify-center w-6 h-6 shrink-0 text-xs font-bold border-2 border-[#1A1A2E] ${
+            idx % 2 === 0 ? 'bg-[#D92B2B] text-white' : 'bg-[#1D4ED8] text-white'
+          }">${badges[idx]}</span>
+          <span class="leading-snug">${opt.label}</span>
+        `;
+        optionsList.appendChild(btn);
+      });
+
+      // 이전 버튼 상태
+      const prevBtn = document.getElementById('prev-btn');
+      if (currentStep === 0) {
+        prevBtn.textContent = '◀ 처음으로';
+      } else {
+        prevBtn.textContent = '◀ 이전 질문으로';
+      }
+
+      // 질문 전환 애니메이션
+      const qContainer = document.getElementById('question-container');
+      qContainer.classList.remove('animate-pop');
+      void qContainer.offsetWidth;
+      qContainer.classList.add('animate-pop');
+    }
+
+    function selectOption(optionIdx) {
+      playClickSound();
+      userAnswers[currentStep] = optionIdx;
+
+      if (currentStep < QUESTIONS.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevQuestion() {
+      playClickSound();
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      } else {
+        showScreen('screen-intro');
+      }
+    }
+
+    function finishQuiz() {
+      showScreen('screen-loading');
+      const loadingBar = document.getElementById('loading-bar');
+      const loadingSub = document.getElementById('loading-subtext');
+      loadingBar.style.width = '10%';
+
+      setTimeout(() => {
+        loadingBar.style.width = '55%';
+        loadingSub.textContent = '크리스마스 카드에 마음을 적는 중...';
+      }, 350);
+
+      setTimeout(() => {
+        loadingBar.style.width = '100%';
+        loadingSub.textContent = '반짝이는 트리가 완성되었어요!';
+      }, 850);
+
+      setTimeout(() => {
+        calculateAndShowResult();
+      }, 1250);
+    }
+
+    function calculateAndShowResult() {
+      const scores = { white: 0, classic: 0, blue: 0, candy: 0, cozy: 0 };
+      const pickedTraits = [];
+
+      userAnswers.forEach((optIdx, qIdx) => {
+        const chosen = QUESTIONS[qIdx].options[optIdx];
+        if (chosen) {
+          pickedTraits.push(chosen.trait);
+          Object.entries(chosen.scores).forEach(([treeKey, val]) => {
+            scores[treeKey] = (scores[treeKey] || 0) + val;
+          });
+        }
+      });
+
+      // 최고 점수 트리 유형 결정 (동점 시 white 우선 포함 자연스러운 순위)
+      let bestTreeKey = 'white';
+      let maxScore = -1;
+      for (const [key, score] of Object.entries(scores)) {
+        if (score > maxScore) {
+          maxScore = score;
+          bestTreeKey = key;
+        }
+      }
+
+      const result = TREE_RESULTS[bestTreeKey];
+      // 사용자가 고른 답변 중 특징 2가지 추출해 편지글에 녹여냄
+      const trait1 = pickedTraits[0] || '겨울의 낭만을 사랑하는';
+      const trait2 = pickedTraits[2] || '따뜻한 마음을 가진';
+      const messageBody = result.buildMessage(userName, [trait1, trait2]);
+
+      // UI 반영
+      document.getElementById('result-title').textContent = result.name;
+      document.getElementById('result-subtitle').textContent = `"${result.subtitle}"`;
+      document.getElementById('result-tree-art').innerHTML = renderPixelTreeSVG(bestTreeKey, 184);
+
+      const tagsEl = document.getElementById('result-tags');
+      tagsEl.innerHTML = result.tags.map((tag, i) => `
+        <span class="text-xs px-2.5 py-1 border-2 border-[#1A1A2E] font-bold ${
+          i % 2 === 0 ? 'bg-[#D92B2B] text-white' : 'bg-[#2563EB] text-white'
+        }">${tag}</span>
+      `).join('');
+
+      document.getElementById('card-to').textContent = `To. ${userName}에게`;
+      document.getElementById('card-stamp-emoji').textContent = result.stamp;
+      document.getElementById('card-message').textContent = messageBody;
+      document.getElementById('card-lucky-item').textContent = `행운의 장식: ${result.luckyItem}`;
+      document.getElementById('card-from').textContent = `From. ${result.name}`;
+
+      currentCardPlainText = 
+        `🎄 [나만의 트리 유형: ${result.name}]
+` +
+        `"${result.subtitle}"
+
+` +
+        `To. ${userName}에게
+` +
+        `${messageBody}
+
+` +
+        `From. ${result.name}`;
+
+      showScreen('screen-result');
+      playJingleSound();
+    }
+
+    function copyCardMessage() {
+      playClickSound();
+      if (!currentCardPlainText) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentCardPlainText).then(showToast).catch(() => fallbackCopy(currentCardPlainText));
+      } else {
+        fallbackCopy(currentCardPlainText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast();
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function resetQuiz() {
+      playClickSound();
+      currentStep = 0;
+      userAnswers = [];
+      showScreen('screen-intro');
+    }
+
+    // ==========================================
+    // 6. 초기화 (인트로 트리 렌더링 & 픽셀 눈송이 생성)
+    // ==========================================
+    function createSnowflakes() {
+      const container = document.getElementById('snow-container');
+      const glyphs = ['❄', '✦', '•', '❅'];
+      const count = 24;
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = glyphs[i % glyphs.length];
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.fontSize = `${10 + Math.floor(Math.random() * 12)}px`;
+        flake.style.animationDuration = `${6 + Math.random() * 9}s`;
+        flake.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(flake);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 인트로 화면에 화이트 트리 미리보기 배치
+      document.getElementById('intro-tree-preview').innerHTML = renderPixelTreeSVG('white', 144);
+      createSnowflakes();
+    });
+  </script>
+</body>
+</html>
